@@ -617,6 +617,25 @@
   .eas-affil strong { color: var(--navy); }
   .eas-affil .ka { font-family: 'Noto Sans Georgian', sans-serif; margin-top: 6px; display: block; }
 
+
+  /* REGISTRATION FORM */
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .contact-form-wrap { padding: 2rem 2.25rem; }
+  .fs-title { font-size: 14px; font-weight: 600; color: var(--navy); margin: 1.5rem 0 0.9rem; padding-bottom: 6px; border-bottom: 2px solid var(--gold); }
+  .fs-title:first-of-type { margin-top: 0.5rem; }
+  body.lang-ka .fs-title, body.lang-ka label, body.lang-ka .hint, body.lang-ka .btn-submit { font-family: 'Noto Sans Georgian', 'Inter', sans-serif; }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-bottom: 0.9rem; }
+  label.opt { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; font-weight: 400; margin-bottom: 4px; cursor: pointer; }
+  label.opt input { margin-top: 4px; accent-color: var(--teal); flex-shrink: 0; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 1.5rem; margin-top: 4px; }
+  .hint { font-size: 12px; color: var(--text-muted); margin: 0 0 1.25rem; }
+  .hint a { color: var(--teal); }
+  label.consent { background: var(--white); border: 1px solid var(--border); border-radius: 5px; padding: 12px 14px; margin: 0 0 1rem; }
+  .btn-submit { width: auto; padding: 13px 32px; font-size: 14px; }
+  .contact-info { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+  .contact-info h3, .contact-info .h3-ka, .contact-info .eas-affil { grid-column: 1 / -1; }
+  @media (max-width: 720px) { .checks, .contact-info { grid-template-columns: 1fr; } .contact-form-wrap { padding: 1.25rem; } }
+
   /* FOOTER */
   footer {
     background: var(--navy);
@@ -967,7 +986,7 @@
         <h3>Prof. Tea Gamezardashvili · პროფ. თეა გამეზარდაშვილი</h3>
         <div class="role only-en">National Coordinator of Georgia · EAS Lipid Clinic Network</div>
         <div class="role only-ka" lang="ka">საქართველოს ეროვნული კოორდინატორი · EAS ლიპიდური კლინიკების ქსელი</div>
-        <div class="credentials">MD, PhD, MHA, FACC · <span class="only-en">President, Georgian Atherosclerosis Association · Clinical Manager, REMEDICAL Hospital</span><span class="only-ka" lang="ka">ქართული ათეროსკლეროზის ასოციაციის პრეზიდენტი · REMEDICAL-ის კლინიკური მენეჯერი</span></div>
+        <div class="credentials">MD, PhD, MHA, FACC · <span class="only-en">President, Georgian Atherosclerosis Association · Clinical Director, REMEDICAL Hospital</span><span class="only-ka" lang="ka">ქართული ათეროსკლეროზის ასოციაციის პრეზიდენტი · REMEDICAL-ის კლინიკური დირექტორი</span></div>
         <p style="margin-top:0.6rem"><a href="https://teagamezardashvili.com" target="_blank" style="font-size:13px">teagamezardashvili.com →</a></p>
       </div>
       <div class="leader-badge">
@@ -1070,66 +1089,102 @@
 
     <div class="contact-grid">
       <div class="contact-form-wrap">
-        <h3><span class="only-en">Express your interest</span><span class="only-ka" lang="ka">გამოხატეთ თქვენი ინტერესი</span></h3>
-        <div class="h3-ka only-en" lang="ka">გამოხატეთ თქვენი ინტერესი</div>
-        <div class="h3-ka only-ka">Express your interest</div>
+        <h3><span class="only-en">Registration form</span><span class="only-ka" lang="ka">რეგისტრაციის ფორმა</span></h3>
+        <div class="h3-ka only-en" lang="ka">რეგისტრაციის ფორმა · 3–5 წუთი</div>
+        <div class="h3-ka only-ka">Registration form · 3–5 minutes</div>
 
         <form id="lcn-form" action="https://formspree.io/f/xvznyglo" method="POST">
+        <input type="hidden" name="_subject" value="New Georgian-LCN registration">
+
+        <div class="fs-title"><span class="only-en">1. Who are you registering?</span><span class="only-ka" lang="ka">1. ვის არეგისტრირებთ</span></div>
+        <div class="opt-row">
+          <label class="opt"><input type="radio" name="registration_type" value="self" checked> <span class="only-en">Myself / my clinic</span><span class="only-ka" lang="ka">საკუთარ თავს / ჩემს კლინიკას</span></label>
+          <label class="opt"><input type="radio" name="registration_type" value="colleague"> <span class="only-en">I am nominating a colleague or clinic</span><span class="only-ka" lang="ka">კოლეგას ან სხვა კლინიკას ვასახელებ</span></label>
+        </div>
+        <div id="nominator" class="form-two-col" style="display:none">
+          <div class="form-row"><label for="nom_name"><span class="only-en">Your name</span><span class="only-ka" lang="ka">თქვენი სახელი და გვარი</span></label><input type="text" id="nom_name" name="nominator_name"></div>
+          <div class="form-row"><label for="nom_email"><span class="only-en">Your email</span><span class="only-ka" lang="ka">თქვენი ელ-ფოსტა</span></label><input type="email" id="nom_email" name="nominator_email"></div>
+        </div>
+
+        <div class="fs-title"><span class="only-en">2. Contact clinician</span><span class="only-ka" lang="ka">2. საკონტაქტო ექიმი</span></div>
         <div class="form-two-col">
-          <div class="form-row">
-            <label for="fname">
-              <span class="only-en">First name</span>
-              <span class="only-ka" lang="ka">სახელი</span>
-            </label>
-            <input type="text" id="fname" name="first_name" placeholder="e.g. Nino / ნინო" required>
+          <div class="form-row"><label for="fname"><span class="only-en">First name *</span><span class="only-ka" lang="ka">სახელი *</span></label><input type="text" id="fname" name="first_name" placeholder="e.g. Nino / ნინო" required></div>
+          <div class="form-row"><label for="lname"><span class="only-en">Last name *</span><span class="only-ka" lang="ka">გვარი *</span></label><input type="text" id="lname" name="last_name" placeholder="e.g. Beridze / ბერიძე" required></div>
+        </div>
+        <div class="form-two-col">
+          <div class="form-row"><label for="title"><span class="only-en">Title / degree</span><span class="only-ka" lang="ka">ხარისხი / წოდება</span></label><input type="text" id="title" name="title" placeholder="MD, PhD, Prof."></div>
+          <div class="form-row"><label for="specialty"><span class="only-en">Specialty *</span><span class="only-ka" lang="ka">სპეციალობა *</span></label>
+            <select id="specialty" name="specialty" required>
+              <option value="">— Select / აირჩიეთ —</option>
+              <option>Cardiology / კარდიოლოგია</option>
+              <option>Endocrinology / ენდოკრინოლოგია</option>
+              <option>Internal medicine / შინაგანი მედიცინა</option>
+              <option>Family medicine / საოჯახო მედიცინა</option>
+              <option>Paediatrics / პედიატრია</option>
+              <option>Neurology / ნევროლოგია</option>
+              <option>Angiology / vascular surgery / ანგიოლოგია</option>
+              <option>Nephrology / ნეფროლოგია</option>
+              <option>Nurse / ექთანი</option>
+              <option>Dietitian / დიეტოლოგი</option>
+              <option>Other / სხვა</option>
+            </select></div>
+        </div>
+        <div class="form-two-col">
+          <div class="form-row"><label for="email"><span class="only-en">Email *</span><span class="only-ka" lang="ka">ელ-ფოსტა *</span></label><input type="email" id="email" name="email" placeholder="your@email.com" required></div>
+          <div class="form-row"><label for="phone"><span class="only-en">Phone</span><span class="only-ka" lang="ka">ტელეფონი</span></label><input type="text" id="phone" name="phone" placeholder="+995"></div>
+        </div>
+        <label class="opt" style="margin-bottom:1.25rem"><input type="checkbox" name="gaa_member" value="yes"> <span class="only-en">I am a member of the Georgian Atherosclerosis Association</span><span class="only-ka" lang="ka">საქართველოს ათეროსკლეროზის ასოციაციის წევრი ვარ</span></label>
+
+        <div class="fs-title"><span class="only-en">3. Clinic</span><span class="only-ka" lang="ka">3. კლინიკა</span></div>
+        <div class="form-row"><label for="institution"><span class="only-en">Clinic / institution *</span><span class="only-ka" lang="ka">კლინიკის დასახელება *</span></label><input type="text" id="institution" name="institution" required></div>
+        <div class="form-two-col">
+          <div class="form-row"><label for="city"><span class="only-en">City *</span><span class="only-ka" lang="ka">ქალაქი *</span></label><input type="text" id="city" name="city" required></div>
+          <div class="form-row"><label for="region"><span class="only-en">Region *</span><span class="only-ka" lang="ka">რეგიონი *</span></label>
+            <select id="region" name="region" required>
+              <option value="">— Select / აირჩიეთ —</option>
+              <option>Tbilisi / თბილისი</option><option>Adjara / აჭარა</option><option>Guria / გურია</option><option>Imereti / იმერეთი</option><option>Kakheti / კახეთი</option><option>Mtskheta-Mtianeti / მცხეთა-მთიანეთი</option><option>Racha-Lechkhumi & Kvemo Svaneti / რაჭა-ლეჩხუმი და ქვემო სვანეთი</option><option>Samegrelo-Zemo Svaneti / სამეგრელო-ზემო სვანეთი</option><option>Samtskhe-Javakheti / სამცხე-ჯავახეთი</option><option>Kvemo Kartli / ქვემო ქართლი</option><option>Shida Kartli / შიდა ქართლი</option>
+            </select></div>
+        </div>
+        <div class="form-two-col">
+          <div class="form-row"><label for="address"><span class="only-en">Address</span><span class="only-ka" lang="ka">მისამართი</span></label><input type="text" id="address" name="address"></div>
+          <div class="form-row"><label for="website"><span class="only-en">Clinic website</span><span class="only-ka" lang="ka">კლინიკის ვებგვერდი</span></label><input type="text" id="website" name="website" placeholder="https://"></div>
+        </div>
+
+        <div class="fs-title"><span class="only-en">4. Lipid services</span><span class="only-ka" lang="ka">4. ლიპიდური მომსახურება</span></div>
+        <div class="form-two-col">
+          <div class="form-row"><label for="pts"><span class="only-en">Patients with lipid disorders per month</span><span class="only-ka" lang="ka">ლიპიდური დარღვევების მქონე პაციენტები თვეში</span></label>
+            <select id="pts" name="patients_per_month"><option value="">— Select / აირჩიეთ —</option><option>&lt;10</option><option>10–50</option><option>50–100</option><option>&gt;100</option></select></div>
+          <div class="form-row"><label for="fh"><span class="only-en">FH patients under follow-up</span><span class="only-ka" lang="ka">ოჯახური ჰიპერქოლესტეროლემიის (FH) მქონე პაციენტები</span></label>
+            <select id="fh" name="fh_patients"><option value="">— Select / აირჩიეთ —</option><option>None / არა</option><option>1–10</option><option>10–50</option><option>&gt;50</option></select></div>
+        </div>
+        <div class="form-row"><label><span class="only-en">Services available at your clinic</span><span class="only-ka" lang="ka">რომელი მომსახურებაა ხელმისაწვდომი თქვენთან</span></label>
+          <div class="checks">
+            <label class="opt"><input type="checkbox" name="services" value="Lipid profile"> <span class="only-en">Lipid profile</span><span class="only-ka" lang="ka">ლიპიდური პროფილი</span></label>
+            <label class="opt"><input type="checkbox" name="services" value="Lp(a)"> Lp(a)</label>
+            <label class="opt"><input type="checkbox" name="services" value="ApoB"> ApoB</label>
+            <label class="opt"><input type="checkbox" name="services" value="FH genetic testing"> <span class="only-en">FH genetic testing</span><span class="only-ka" lang="ka">FH-ის გენეტიკური ტესტირება</span></label>
+            <label class="opt"><input type="checkbox" name="services" value="Cascade screening"> <span class="only-en">Family (cascade) screening</span><span class="only-ka" lang="ka">ოჯახის წევრების (კასკადური) გამოკვლევა</span></label>
+            <label class="opt"><input type="checkbox" name="services" value="Paediatric lipid care"> <span class="only-en">Paediatric lipid care</span><span class="only-ka" lang="ka">პედიატრიული ლიპიდური მეთვალყურეობა</span></label>
+            <label class="opt"><input type="checkbox" name="services" value="Carotid ultrasound / CAC"> <span class="only-en">Carotid ultrasound / CAC</span><span class="only-ka" lang="ka">საძილე არტერიების ულტრაბგერა / CAC</span></label>
+            <label class="opt"><input type="checkbox" name="services" value="PCSK9-targeted therapy"> <span class="only-en">PCSK9-targeted therapy</span><span class="only-ka" lang="ka">PCSK9-ზე მიმართული თერაპია</span></label>
+            <label class="opt"><input type="checkbox" name="services" value="Lipoprotein apheresis"> <span class="only-en">Lipoprotein apheresis</span><span class="only-ka" lang="ka">ლიპოპროტეინების აფერეზი</span></label>
+            <label class="opt"><input type="checkbox" name="services" value="Dietitian"> <span class="only-en">Dietitian consultation</span><span class="only-ka" lang="ka">დიეტოლოგის კონსულტაცია</span></label>
           </div>
-          <div class="form-row">
-            <label for="lname">
-              <span class="only-en">Last name</span>
-              <span class="only-ka" lang="ka">გვარი</span>
-            </label>
-            <input type="text" id="lname" name="last_name" placeholder="e.g. Beridze / ბერიძე" required>
-          </div>
         </div>
-        <div class="form-row">
-          <label for="email">
-            <span class="only-en">Email address</span>
-            <span class="only-ka" lang="ka">ელ-ფოსტა</span>
-          </label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        <div class="form-row"><label for="message"><span class="only-en">Additional information or question</span><span class="only-ka" lang="ka">დამატებითი ინფორმაცია ან კითხვა</span></label><textarea id="message" name="message"></textarea></div>
+
+        <div class="fs-title"><span class="only-en">5. EAS Lipid Clinic Network</span><span class="only-ka" lang="ka">5. EAS-ის ლიპიდური კლინიკების ქსელი</span></div>
+        <div class="opt-row">
+          <label class="opt"><input type="radio" name="eas_lcn" value="yes" checked> <span class="only-en">Please nominate me / my clinic to the EAS Lipid Clinic Network</span><span class="only-ka" lang="ka">თანახმა ვარ, წარმადგინოთ EAS-ის ლიპიდური კლინიკების ქსელში</span></label>
+          <label class="opt"><input type="radio" name="eas_lcn" value="no"> <span class="only-en">National network only for now</span><span class="only-ka" lang="ka">ამ ეტაპზე მხოლოდ ეროვნულ ქსელში</span></label>
         </div>
-        <div class="form-row">
-          <label for="specialty">
-            <span class="only-en">Specialty</span>
-            <span class="only-ka" lang="ka">სპეციალობა</span>
-          </label>
-          <select id="specialty" name="specialty">
-            <option value="" class="only-en">Select your specialty / სპეციალობის არჩევა</option>
-            <option>Cardiology / კარდიოლოგია</option>
-            <option>Internal medicine / შინაგანი მედიცინა</option>
-            <option>Endocrinology / ენდოკრინოლოგია</option>
-            <option>General practice / ზოგადი პრაქტიკა</option>
-            <option>Other / სხვა</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="institution">
-            <span class="only-en">Institution</span>
-            <span class="only-ka" lang="ka">დაწესებულება</span>
-          </label>
-          <input type="text" id="institution" name="institution">
-        </div>
-        <div class="form-row">
-          <label for="message">
-            <span class="only-en">Message (optional)</span>
-            <span class="only-ka" lang="ka">შეტყობინება (სურვილისამებრ)</span>
-          </label>
-          <textarea id="message" name="message"></textarea>
-        </div>
-        <input type="hidden" name="_subject" value="New Georgian-LCN membership inquiry">
+        <p class="hint"><span class="only-en">Individual EAS membership is applied for directly at</span><span class="only-ka" lang="ka">EAS-ის ინდივიდუალური წევრობა ცალკე ფორმდება:</span> <a href="https://member.eas-society.org/apply" target="_blank" rel="noopener">member.eas-society.org/apply</a></p>
+
+        <label class="opt consent"><input type="checkbox" name="consent" value="yes" required> <span><span class="only-en">I agree that my data may be stored by the Georgian Lipid Clinic Network / Georgian Atherosclerosis Association and, with my consent, shared with the European Atherosclerosis Society (EAS). *</span><span class="only-ka" lang="ka">ვეთანხმები, რომ ჩემი მონაცემები შეინახოს ქართულმა ლიპიდური კლინიკების ქსელმა / საქართველოს ათეროსკლეროზის ასოციაციამ და, ჩემი თანხმობის შემთხვევაში, გადაეცეს ევროპის ათეროსკლეროზის საზოგადოებას (EAS). *</span></span></label>
+
         <button class="btn-submit" type="submit">
-          <span class="only-en">Submit interest →</span>
-          <span class="only-ka" lang="ka">განაცხადის გაგზავნა →</span>
+          <span class="only-en">Submit registration →</span>
+          <span class="only-ka" lang="ka">რეგისტრაციის გაგზავნა →</span>
         </button>
         <p id="lcn-form-status" style="margin-top:10px; font-size:13px;"></p>
         </form>
@@ -1240,6 +1295,12 @@ function setLang(lang) {
   if (saved === 'ka') setLang('ka');
 })();
 
+document.querySelectorAll('input[name=registration_type]').forEach(function(r) {
+  r.addEventListener('change', function() {
+    document.getElementById('nominator').style.display = (this.value === 'colleague' && this.checked) ? 'grid' : 'none';
+  });
+});
+
 document.getElementById('lcn-form').addEventListener('submit', function(e) {
   e.preventDefault();
   var form = e.target;
@@ -1258,9 +1319,10 @@ document.getElementById('lcn-form').addEventListener('submit', function(e) {
     if (response.ok) {
       statusEl.style.color = '#0E7C7B';
       statusEl.textContent = isKa
-        ? 'გმადლობთ, ' + fname + '! თქვენი განაცხადი გაიგზავნა. ეროვნული კოორდინატორი მალე დაგიკავშირდებათ.'
-        : 'Thank you, ' + fname + '! Your interest has been submitted. The national coordinator will be in touch shortly.';
+        ? 'გმადლობთ, ' + fname + '! თქვენი რეგისტრაცია გაიგზავნა. ეროვნული კოორდინატორი მალე დაგიკავშირდებათ.'
+        : 'Thank you, ' + fname + '! Your registration has been submitted. The national coordinator will be in touch shortly.';
       form.reset();
+      document.getElementById('nominator').style.display = 'none';
     } else {
       statusEl.style.color = '#D42B2B';
       statusEl.textContent = isKa ? 'შეცდომა მოხდა. გთხოვთ, ცადოთ ხელახლა.' : 'Something went wrong. Please try again.';
